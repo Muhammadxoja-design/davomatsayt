@@ -1,14 +1,15 @@
-import { defineConfig } from "drizzle-kit";
+// drizzle.config.ts
+import path from "path";
 
-if (!process.env.DATABASE_URL) {
-  throw new Error("DATABASE_URL, ensure the database is provisioned");
-}
-
-export default defineConfig({
-  out: "./migrations",
+export default {
+  // schema faylingizga to'liq yo'l
   schema: "./shared/schema.ts",
-  dialect: "postgresql",
+  // migratsiyalar chiqadigan papka
+  out: "./drizzle",
+  // muhim: dialectni aniqlaymiz
+  dialect: "sqlite",
+  // SQLite fayl manzili
   dbCredentials: {
-    url: process.env.DATABASE_URL,
+    filepath: path.resolve(__dirname, "shared", "database.sqlite"),
   },
-});
+};

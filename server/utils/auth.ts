@@ -42,3 +42,4 @@ export function getUserFromToken(token: string): { id: string; phone: string; ro
     role: decoded.role,
   };
 }
+  

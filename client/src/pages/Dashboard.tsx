@@ -1,7 +1,14 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, School, ClipboardCheck, AlertCircle, TrendingUp, Calendar } from "lucide-react";
+import {
+  Users,
+  School,
+  ClipboardCheck,
+  AlertCircle,
+  TrendingUp,
+  Calendar,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export default function Dashboard() {
@@ -15,13 +22,28 @@ export default function Dashboard() {
   const getCurrentShift = () => {
     const now = new Date();
     const hour = now.getHours();
-    
+
     if (hour >= 8 && hour < 13) {
-      return { type: "morning", label: "Ertalabki smen", time: "08:00 - 13:00", color: "bg-blue-500" };
+      return {
+        type: "morning",
+        label: "Ertalabki smen",
+        time: "08:00 - 13:00",
+        color: "bg-blue-500",
+      };
     } else if (hour >= 13 && hour < 18) {
-      return { type: "afternoon", label: "Tushdan keyingi smen", time: "13:00 - 18:00", color: "bg-orange-500" };
+      return {
+        type: "afternoon",
+        label: "Tushdan keyingi smen",
+        time: "13:00 - 18:00",
+        color: "bg-orange-500",
+      };
     }
-    return { type: "none", label: "Smen tashqarida", time: "", color: "bg-gray-500" };
+    return {
+      type: "none",
+      label: "Smen tashqarida",
+      time: "",
+      color: "bg-gray-500",
+    };
   };
 
   const shift = getCurrentShift();
@@ -45,12 +67,14 @@ export default function Dashboard() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold" data-testid="text-page-title">Bosh sahifa</h1>
+          <h1 className="text-3xl font-bold" data-testid="text-page-title">
+            Bosh sahifa
+          </h1>
           <p className="text-muted-foreground mt-1">
             Xush kelibsiz, {user?.fullName}
           </p>
         </div>
-        <Badge 
+        <Badge
           className={`${shift.color} text-white px-4 py-2 text-sm font-medium`}
           data-testid="badge-current-shift"
         >
@@ -184,6 +208,13 @@ function ClassAdminDashboard({ stats, isLoading }: any) {
       bg: "bg-purple-50 dark:bg-purple-950",
     },
     {
+      title: "Sinflar boyicha orin  ",
+      value: `${stats?.attendanceRate || 0}`,
+      icon: TrendingUp,
+      color: "text-blue-600",
+      bg: "bg-blue-50 dark:bg-blue-950",
+    },
+    {
       title: "Bugun kelganlar",
       value: stats?.todayPresent || 0,
       icon: ClipboardCheck,
@@ -242,12 +273,19 @@ function ParentDashboard({ stats, isLoading }: any) {
           ) : stats?.children && stats.children.length > 0 ? (
             <div className="space-y-4">
               {stats.children.map((child: any, index: number) => (
-                <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
+                <div
+                  key={index}
+                  className="flex items-center justify-between p-4 border rounded-lg"
+                >
                   <div>
                     <p className="font-medium">{child.name}</p>
-                    <p className="text-sm text-muted-foreground">{child.className}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {child.className}
+                    </p>
                   </div>
-                  <Badge variant={child.presentToday ? "default" : "destructive"}>
+                  <Badge
+                    variant={child.presentToday ? "default" : "destructive"}
+                  >
                     {child.presentToday ? "Kelgan" : "Kelmagan"}
                   </Badge>
                 </div>
