@@ -8,7 +8,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Classes() {
-  const {} = useToast();
+  const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [formData, setFormData] = useState({ name: "", shiftType: "morning" });
   const modalRef = useRef<HTMLDivElement | null>(null);

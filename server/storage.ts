@@ -15,6 +15,7 @@ import { randomUUID } from "crypto";
 
 export interface IStorage {
   // Users
+  
   getUser(id: string): Promise<User | undefined>;
   getUserByPhone(phone: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;

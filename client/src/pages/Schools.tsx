@@ -10,7 +10,12 @@ export default function Schools() {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [formData, setFormData] = useState({ name: "", code: "", address: "" });
+  const [formData, setFormData] = useState({
+    name: "",
+    code: "",
+    address: "",
+    provinceId: "",
+  });
   const modalRef = useRef<HTMLDivElement | null>(null);
 
   // Fetch schools (explicit queryFn)
@@ -87,7 +92,7 @@ export default function Schools() {
 
   const handleClose = () => {
     setOpen(false);
-    setFormData({ name: "", code: "", address: "" });
+    setFormData({ name: "", code: "", address: "", provinceId: "" });
     setEditingId(null);
   };
 
@@ -101,10 +106,17 @@ export default function Schools() {
       return;
     }
 
+    const payload = {
+      name: formData.name.trim(),
+      code: formData.code?.trim() || null,
+      address: formData.address?.trim() || null,
+      provinceId: formData.provinceId ? formData.provinceId : null,
+    };
+
     if (editingId) {
-      updateMutation.mutate({ id: editingId, data: formData });
+      updateMutation.mutate({ id: editingId, data: payload });
     } else {
-      createMutation.mutate(formData);
+      createMutation.mutate(payload);
     }
   };
 
@@ -114,13 +126,14 @@ export default function Schools() {
       name: school.name ?? "",
       code: school.code ?? "",
       address: school.address ?? "",
+      provinceId: school.provinceId ?? "",
     });
     setOpen(true);
   };
 
   const handleAddNew = () => {
     setEditingId(null);
-    setFormData({ name: "", code: "", address: "" });
+    setFormData({ name: "", code: "", address: "", provinceId: "" });
     setOpen(true);
   };
 
@@ -277,6 +290,21 @@ export default function Schools() {
                   className="w-full rounded-md border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   placeholder="Maktab manzili (ixtiyoriy)"
                   aria-label="Maktab manzili"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-sm font-medium">
+                  Viloyat ID (ixtiyoriy)
+                </label>
+                <input
+                  value={formData.provinceId}
+                  onChange={(e) =>
+                    setFormData({ ...formData, provinceId: e.target.value })
+                  }
+                  className="w-full rounded-md border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="provinceId (serverga yuboriladi)"
+                  aria-label="Viloyat ID"
                 />
               </div>
             </div>
